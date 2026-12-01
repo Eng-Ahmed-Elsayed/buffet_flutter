@@ -87,7 +87,13 @@ Rules for both landing screens and the app as a whole:
   screen must call it.
 
 **The Flutter SDK lives at `C:\src\flutter` and is not on `PATH`** — invoke it by full path
-(`C:\src\flutter\bin\flutter.bat`).
+(`C:\src\flutter\bin\flutter.bat`). **On the Mac it lives at `~/development/flutter`**, on `PATH`
+via `~/.zprofile`, with CocoaPods from Homebrew. iOS builds need CocoaPods as well as Swift
+Package Manager, because `flutter_secure_storage` does not support SPM yet. A fresh checkout
+needs `dart run build_runner build --delete-conflicting-outputs` before it analyses, since
+`*.g.dart` is gitignored. The iOS app builds and runs on the iPhone 18 Pro simulator (Xcode 27,
+whose simulator app is DeviceHub); the iPhone 17 simulator there took swipes but not taps, a
+simulator fault rather than the app's.
 
 **Employees land in a bottom-nav shell** (`lib/app/employee_shell.dart`); staff land on `/queue`.
 Three navigation rules a future edit must not undo:
